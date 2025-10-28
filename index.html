@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz GRIVEL</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2em;
+      background-color: #fdf6ec;
+      color: #333;
+    }
+    h1 {
+      color: #b85c38;
+    }
+    .question {
+      margin-bottom: 1.5em;
+    }
+    .question strong {
+      display: block;
+      margin-bottom: 0.5em;
+    }
+    #result {
+      margin-top: 2em;
+      padding: 1em;
+      background-color: #e6ffe6;
+      border: 1px solid #99cc99;
+      display: none;
+    }
+    #startSection {
+      margin-bottom: 2em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧠 Quiz GRIVEL</h1>
+
+  <div id="startSection">
+    <p>Entrez votre prénom pour commencer :</p>
+    <input type="text" id="username" placeholder="Votre prénom">
+    <button onclick="startQuiz()">Commencer</button>
+  </div>
+
+  <form id="quizForm" style="display:none;" onsubmit="return false;">
+
+    <div class="question"><strong>1. Quelle était le nom de la première voiture de papa ?</strong>
+      <label><input type="radio" name="q1" value="1"> a) Une Dyna Panhard</label><br>
+      <label><input type="radio" name="q1" value="0"> b) Une deux chevaux</label><br>
+      <label><input type="radio" name="q1" value="0"> c) Une Simca 1000</label>
+    </div>
+
+    <div class="question"><strong>2. Quelle était le nom de la première voiture de Christiane ?</strong>
+      <label><input type="radio" name="q2" value="0"> a) Une Simca 1000</label><br>
+      <label><input type="radio" name="q2" value="0"> b) Une Ford Capri</label><br>
+      <label><input type="radio" name="q2" value="1"> c) Une R8</label>
+    </div>
+
+    <div class="question"><strong>3. Quelle était le nom de la première voiture de Jacky ?</strong>
+      <label><input type="radio" name="q3" value="0"> a) Une Simca 1000</label><br>
+      <label><input type="radio" name="q3" value="1"> b) Une Ford Capri</label><br>
+      <label><input type="radio" name="q3" value="0"> c) Une R8</label>
+    </div>
+
+    <div class="question"><strong>4. Quelle était la couleur de la première voiture d’Hubert Pierron ?</strong>
+      <label><input type="radio" name="q4" value="0"> a) Bleu</label><br>
+      <label><input type="radio" name="q4" value="0"> b) Blanc</label><br>
+      <label><input type="radio" name="q4" value="1"> c) Rouge</label>
+    </div>
+
+    <div class="question"><strong>5. Louis Martin aimait montrer ses connaissances en mécanique, il disait toujours :</strong>
+      <label><input type="radio" name="q5" value="1"> a) C’est le delco</label><br>
+      <label><input type="radio" name="q5" value="0"> b) C’est à cause de Germain Duvoid</label><br>
+      <label><input type="radio" name="q5" value="0"> c) Sauvez-vous ça va sauter</label>
+    </div>
+
+    <div class="question"><strong>6. En quelle année papa a acheté une Simca 1000 neuve ?</strong>
+      <label><input type="radio" name="q6" value="0"> a) 1963</label><br>
+      <label><input type="radio" name="q6" value="1"> b) 1966</label><br>
+      <label><input type="radio" name="q6" value="0"> c) 1968</label>
+    </div>
+    <div class="question"><strong>7. Combien en francs avait coûté cette première voiture neuve ?</strong>
+      <label><input type="radio" name="q7" value="0"> a) 10 000 frs</label><br>
+      <label><input type="radio" name="q7" value="0"> b) 9 000 frs</label><br>
+      <label><input type="radio" name="q7" value="1"> c) 8 000 frs</label>
+    </div>
+
+    <div class="question"><strong>8. Date de naissance de Léon Grivel ?</strong>
+      <label><input type="radio" name="q8" value="1"> a) 26 juillet 1886</label><br>
+      <label><input type="radio" name="q8" value="0"> b) 11 août 1922</label><br>
+      <label><input type="radio" name="q8" value="0"> c) 22 avril 1901</label>
+    </div>
+
+    <div class="question"><strong>9. Date de naissance de Georgette Pierron ?</strong>
+      <label><input type="radio" name="q9" value="0"> a) 11 août 1922</label><br>
+      <label><input type="radio" name="q9" value="0"> b) 18 décembre 1923</label><br>
+      <label><input type="radio" name="q9" value="1"> c) 19 décembre 1925</label>
+    </div>
+
+    <div class="question"><strong>10. Date de décès de Titine ?</strong>
+      <label><input type="radio" name="q10" value="1"> a) 24 décembre 1958</label><br>
+      <label><input type="radio" name="q10" value="0"> b) 02 novembre 1958</label><br>
+      <label><input type="radio" name="q10" value="0"> c) 15 décembre 1956</label>
+    </div>
+
+    <div class="question"><strong>11. Date de naissance de René Pierron ?</strong>
+      <label><input type="radio" name="q11" value="1"> a) 18 décembre 1923</label><br>
+      <label><input type="radio" name="q11" value="0"> b) 01 avril 1923</label><br>
+      <label><input type="radio" name="q11" value="0"> c) 11 août 1922</label>
+    </div>
+
+    <div class="question"><strong>12. Qui était Marie Augustine Grivel ?</strong>
+      <label><input type="radio" name="q12" value="1"> a) Grand-mère Grivel</label><br>
+      <label><input type="radio" name="q12" value="0"> b) La sœur de Grand-père Grivel</label><br>
+      <label><input type="radio" name="q12" value="0"> c) L’épouse du maire du Valtin Nicolas Grivel</label>
+    </div>
+
+    <div class="question"><strong>13. Quand s’est mariée Titine ?</strong>
+      <label><input type="checkbox" name="q13a" value="1"> a) 7 juin 1922</label><br>
+      <label><input type="checkbox" name="q13b" value="1"> b) 22 février 1936</label><br>
+      <label><input type="checkbox" name="q13c" value="0"> c) 05 août 1919</label>
+    </div>
+
+    <div class="question"><strong>14. Papa aimait bien Chéri Bibi, pourquoi ?</strong>
+      <label><input type="radio" name="q14" value="0"> a) C’était un copain d’Allemagne de papa</label><br>
+      <label><input type="radio" name="q14" value="0"> b) C’était le surnom d’un collègue à papa qui avait fait du catch</label><br>
+      <label><input type="radio" name="q14" value="1"> c) C’était un catcheur très connu</label>
+    </div>
+    <div class="question"><strong>15. Qui a eu une bonne coqueluche dans son enfance ?</strong>
+      <label><input type="radio" name="q15" value="1"> a) Mimi</label><br>
+      <label><input type="radio" name="q15" value="0"> b) Alain</label><br>
+      <label><input type="radio" name="q15" value="0"> c) Christiane</label>
+    </div>
+
+    <div class="question"><strong>16. Comment se nommait le maître d’apprentissage de Gérard ?</strong>
+      <label><input type="radio" name="q16" value="0"> a) Camille Hatton</label><br>
+      <label><input type="radio" name="q16" value="0"> b) Monsieur Chevrier</label><br>
+      <label><input type="radio" name="q16" value="1"> c) Fleurette</label>
+    </div>
+
+    <div class="question"><strong>17. Qui était le camarade de communion de Claude ?</strong>
+      <label><input type="radio" name="q17" value="0"> a) Hubert Pierron</label><br>
+      <label><input type="radio" name="q17" value="1"> b) Claude Bonne</label><br>
+      <label><input type="radio" name="q17" value="0"> c) Jean Paul Pierron</label>
+    </div>
+
+    <div class="question"><strong>18. Nom de la correspondante allemande de Bernadette ?</strong>
+      <label><input type="radio" name="q18" value="1"> a) Hilldegarde</label><br>
+      <label><input type="radio" name="q18" value="0"> b) FrauTag</label><br>
+      <label><input type="radio" name="q18" value="0"> c) Dischné</label>
+    </div>
+
+    <div class="question"><strong>19. À qui appartenait la ferme de Bonnefontaine louée par Alain dans les années 80 ?</strong>
+      <label><input type="radio" name="q19" value="1"> a) René Marchal</label><br>
+      <label><input type="radio" name="q19" value="0"> b) Jean René Marchal</label><br>
+      <label><input type="radio" name="q19" value="0"> c) Auguste Demangeon</label>
+    </div>
+
+    <div class="question"><strong>20. Qui a dit à papa, en revenant d’un enterrement : "On n’a pas rigolé comme des fois."</strong>
+      <label><input type="radio" name="q20" value="0"> a) Maurice Duvoid</label><br>
+      <label><input type="radio" name="q20" value="1"> b) Arthur Dubuis</label><br>
+      <label><input type="radio" name="q20" value="0"> c) Maurice Péché</label>
+    </div>
+
+    <button type="button" onclick="calculateScore()">Valider mes réponses</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function startQuiz() {
+      const name = document.getElementById("username").value.trim();
+      if (name === "") {
+        alert("Veuillez entrer votre prénom.");
+        return;
+      }
+      document.getElementById("startSection").style.display = "none";
+      document.getElementById("quizForm").style.display = "block";
+    }
+
+    function calculateScore() {
+      let score = 0;
+      const totalQuestions = 20;
+
+      for (let i = 1; i <= 20; i++) {
+        if (i === 13) continue; // Q13 is handled separately
+        const radios = document.getElementsByName("q" + i);
+        for (const radio of radios) {
+          if (radio.checked && radio.value === "1") {
+            score++;
+          }
+        }
+      }
+
+      // Special handling for Q13 with two correct checkboxes
+      const q13a = document.querySelector('input[name="q13a"]');
+      const q13b = document.querySelector('input[name="q13b"]');
+      const q13c = document.querySelector('input[name="q13c"]');
+
+      if (q13a.checked && q13a.value === "1" &&
+          q13b.checked && q13b.value === "1" &&
+          (!q13c.checked || q13c.value === "0")) {
+        score++;
+      }
+
+      const name = document.getElementById("username").value;
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = `<strong>Bravo ${name} !</strong><br>Vous avez obtenu <strong>${score}/${totalQuestions}</strong> bonnes réponses.`;
+      resultDiv.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
